@@ -21,8 +21,13 @@ class BasePage:
         self.driver = driver
         self.wait = WebDriverWait(driver, self.DEFAULT_TIMEOUT)
 
+<<<<<<< HEAD
     # ── Navigation ────────────────────────────────────────────────────────
 
+=======
+         #  Navigation
+     
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
     def open(self, url: str):
         self.driver.get(url)
 
@@ -35,7 +40,13 @@ class BasePage:
     def refresh(self):
         self.driver.refresh()
 
+<<<<<<< HEAD
     # ── Element retrieval ─────────────────────────────────────────────────
+=======
+   
+    #  Element retrieval 
+    
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
 
     def find_element(self, locator: tuple, timeout: int = DEFAULT_TIMEOUT):
         """Wait for element to be present in DOM and return it."""
@@ -83,8 +94,13 @@ class BasePage:
         except TimeoutException:
             return False
 
+<<<<<<< HEAD
     # ── Actions ───────────────────────────────────────────────────────────
 
+=======
+         #  Actions
+     
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
     def click(self, locator: tuple):
         """Click an element after ensuring it is clickable."""
         try:
@@ -96,6 +112,7 @@ class BasePage:
             self.driver.execute_script("arguments[0].click();", element)
 
     def type_text(self, locator: tuple, text: str, clear_first: bool = True):
+<<<<<<< HEAD
         """
         Type text into an input field. Clears existing content by default.
         Primary strategy: wait for visible element, then send_keys.
@@ -140,6 +157,13 @@ class BasePage:
             element,
             text,
         )
+=======
+        """Type text into an input field. Clears existing content by default."""
+        element = self.find_visible_element(locator)
+        if clear_first:
+            element.clear()
+        element.send_keys(text)
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
 
     def get_text(self, locator: tuple) -> str:
         return self.find_visible_element(locator).text
@@ -183,4 +207,8 @@ class BasePage:
         return element.value_of_css_property(css_property)
 
     def execute_script(self, script: str, *args):
+<<<<<<< HEAD
         return self.driver.execute_script(script, *args)
+=======
+        return self.driver.execute_script(script, *args)
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda

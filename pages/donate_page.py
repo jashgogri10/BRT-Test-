@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """
 donate_page.py
 ==============
@@ -9,17 +10,23 @@ SCOPE BOUNDARY (hard constraint):
   or interact with the Razorpay payment gateway in any way.
 """
 
+=======
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.common.exceptions import TimeoutException
+<<<<<<< HEAD
 import time
+=======
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
 
 from pages.base_page import BasePage
 
 
 class DonatePage(BasePage):
 
+<<<<<<< HEAD
     # ── Locators ──────────────────────────────────────────────────────────
     #
     # WHY SCOPED CSS SELECTORS for form fields:
@@ -35,11 +42,18 @@ class DonatePage(BasePage):
     _RADIO_MONTHLY      = (By.ID, "monthly")
     _RADIO_ONCE         = (By.ID, "once")
 
+=======
+    # ── Locators 
+    _DONATE_NAV_LINK    = (By.XPATH, "//a[contains(translate(text(),'donate','DONATE'),'DONATE') or contains(@href,'donate')]")
+    _RADIO_MONTHLY      = (By.ID, "monthly")
+    _RADIO_ONCE         = (By.ID, "once")
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
     _AMOUNT_300         = (By.ID, "fifty")
     _AMOUNT_500         = (By.ID, "twentyfive")
     _AMOUNT_1000        = (By.ID, "fifteen")
     _AMOUNT_OTHER       = (By.ID, "otheroption")
     _OTHER_AMOUNT_INPUT = (By.ID, "otheramount")
+<<<<<<< HEAD
 
     _INSPIRED_DROPDOWN  = (By.ID, "inspired_option")
 
@@ -62,12 +76,28 @@ class DonatePage(BasePage):
 
     # ── Navigation ────────────────────────────────────────────────────────
 
+=======
+    _INSPIRED_DROPDOWN  = (By.ID, "inspired_option")
+    _NAME_INPUT         = (By.ID, "name")
+    _EMAIL_INPUT        = (By.ID, "email")
+    _MOBILE_INPUT       = (By.ID, "mobile")
+    _ADDRESS_INPUT      = (By.ID, "address")
+    _PAN_INPUT          = (By.ID, "pan")
+    _PROCEED_TO_PAY_BTN = (By.ID, "pay_button")
+    _COMMON_ERROR       = (By.CSS_SELECTOR, ".common-error")
+    _DONATE_FORM        = (By.ID, "donation")
+    _SUCCESS_MODAL      = (By.ID, "successDon")
+    _CURRENCY_SPANS     = (By.CSS_SELECTOR, "span.currency")
+
+    # ── Navigation  
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
     def navigate_to_donate(self, base_url: str):
         self.open(base_url)
         self.click(self._DONATE_NAV_LINK)
         self.wait_for_donate_form_to_load()
 
     def wait_for_donate_form_to_load(self):
+<<<<<<< HEAD
         """Wait for #donation form to be in view."""
         element = self.find_element(self._DONATE_FORM)
         self.driver.execute_script(
@@ -79,17 +109,39 @@ class DonatePage(BasePage):
     # ── Scroll helper ─────────────────────────────────────────────────────
 
     def _scroll_to(self, locator):
+=======
+        """Wait for form to be present then scroll it into view."""
+        element = self.find_element(self._DONATE_FORM)
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'start', behavior: 'instant'});",
+            element
+        )
+        # Now wait for it to be visible after scroll
+        self.find_visible_element(self._DONATE_FORM)
+
+    # ── Scroll helper 
+    def _scroll_to(self, locator):
+        """Scroll element into centre of viewport before interacting."""
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
         try:
             el = self.find_element(locator)
             self.driver.execute_script(
                 "arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});",
+<<<<<<< HEAD
                 el,
+=======
+                el
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
             )
         except Exception:
             pass
 
+<<<<<<< HEAD
     # ── Donation type ─────────────────────────────────────────────────────
 
+=======
+    # ── Donation type 
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
     def select_monthly_donation(self):
         self._scroll_to(self._RADIO_MONTHLY)
         self.click(self._RADIO_MONTHLY)
@@ -104,8 +156,12 @@ class DonatePage(BasePage):
     def is_once_selected(self) -> bool:
         return self.find_element(self._RADIO_ONCE).is_selected()
 
+<<<<<<< HEAD
     # ── Amount selection ──────────────────────────────────────────────────
 
+=======
+    # ── Amount selection 
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
     def select_amount_300(self):
         self._scroll_to(self._AMOUNT_300)
         self.click(self._AMOUNT_300)
@@ -140,8 +196,12 @@ class DonatePage(BasePage):
         elements = self.find_elements(self._CURRENCY_SPANS)
         return elements[0].text.strip() if elements else ""
 
+<<<<<<< HEAD
     # ── Inspiration dropdown ──────────────────────────────────────────────
 
+=======
+    # ── Inspiration dropdown 
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
     def select_inspiration(self, visible_text: str):
         self._scroll_to(self._INSPIRED_DROPDOWN)
         self.select_dropdown_by_visible_text(self._INSPIRED_DROPDOWN, visible_text)
@@ -149,8 +209,12 @@ class DonatePage(BasePage):
     def get_selected_inspiration(self) -> str:
         return self.get_selected_dropdown_text(self._INSPIRED_DROPDOWN)
 
+<<<<<<< HEAD
     # ── Form fields ───────────────────────────────────────────────────────
 
+=======
+    # ── Form fields — all scroll before interact 
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
     def enter_name(self, name: str):
         self._scroll_to(self._NAME_INPUT)
         self.type_text(self._NAME_INPUT, name)
@@ -171,8 +235,11 @@ class DonatePage(BasePage):
         self._scroll_to(self._PAN_INPUT)
         self.type_text(self._PAN_INPUT, pan)
 
+<<<<<<< HEAD
     # ── Getters ───────────────────────────────────────────────────────────
 
+=======
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
     def get_name_value(self) -> str:
         return self.get_value(self._NAME_INPUT)
 
@@ -191,6 +258,7 @@ class DonatePage(BasePage):
     def get_pan_max_length(self) -> str:
         return self.get_attribute(self._PAN_INPUT, "maxlength")
 
+<<<<<<< HEAD
     # ── Validation error helpers ──────────────────────────────────────────
     #
     # These helpers check only the FORM's own error UI — the .common-error
@@ -278,6 +346,37 @@ class DonatePage(BasePage):
         pan: str           = "ABCPS1234D",
         amount_type: str   = "300",
         donation_type: str = "monthly",
+=======
+    # ── Submission  
+    def click_proceed_to_pay(self):
+        self._scroll_to(self._PROCEED_TO_PAY_BTN)
+        self.click(self._PROCEED_TO_PAY_BTN)
+
+    def get_validation_error_text(self) -> str:
+        if self.is_element_visible(self._COMMON_ERROR, timeout=5):
+            return self.get_text(self._COMMON_ERROR)
+        return ""
+
+    def is_success_modal_displayed(self) -> bool:
+        try:
+            WebDriverWait(self.driver, 5).until(
+                EC.visibility_of_element_located(self._SUCCESS_MODAL)
+            )
+            return True
+        except TimeoutException:
+            return False
+
+    # Composite fill method 
+    def fill_valid_form(
+        self,
+        name: str    = "Ananya Sharma",
+        email: str   = "ananya.sharma@example.com",
+        mobile: str  = "9876543210",
+        address: str = "12 Banyan Marg, Pune, Maharashtra 411001",
+        pan: str     = "ABCPS1234D",
+        amount_type: str    = "300",
+        donation_type: str  = "monthly",
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
     ):
         if donation_type.lower() == "monthly":
             self.select_monthly_donation()
@@ -298,4 +397,14 @@ class DonatePage(BasePage):
         self.enter_email(email)
         self.enter_mobile(mobile)
         self.enter_address(address)
+<<<<<<< HEAD
         self.enter_pan(pan)
+=======
+        self.enter_pan(pan)
+
+    def get_proceed_button_text(self) -> str:
+        return self.get_text(self._PROCEED_TO_PAY_BTN)
+
+    def is_proceed_button_visible(self) -> bool:
+        return self.is_element_visible(self._PROCEED_TO_PAY_BTN)
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda

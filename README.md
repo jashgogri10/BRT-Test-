@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Sanctuary Nature Foundation — Donate Form QA Automation Framework
 
 **Project:** Selenium + Pytest automation suite for the SNF Donate Form module  
@@ -35,10 +36,28 @@ sanctuary_qa/
 ├── conftest.py                # Pytest fixtures and WebDriver setup
 ├── pytest.ini                 # Pytest configuration and defaults
 ├── requirements.txt           # Python dependencies
+=======
+## Sanctuary Nature Foundation — Donate Form QA Automation Framework
+
+**Project:** Selenium + Pytest automation suite for the SNF Donate Form module
+**Target URL:** `https://sfdev.4review.info/magazine` → DONATE
+**Constraint:** Tests stop before payment processing.
+
+---
+
+## Project Structure
+
+```
+sanctuary_qa/
+├── conftest.py
+├── pytest.ini
+├── requirements.txt
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
 ├── README.md
 │
 ├── pages/
 │   ├── __init__.py
+<<<<<<< HEAD
 │   ├── base_page.py           # Core Selenium wrapper methods
 │   └── donate_page.py         # SNF Donate Form locators and methods
 │
@@ -51,38 +70,98 @@ sanctuary_qa/
 │
 └── SNF_Donate_QA_Report.xlsx  # Manual Test Cases & Defect Log
 
+=======
+│   ├── base_page.py
+│   └── donate_page.py
+│
+├── tests/
+│   ├── __init__.py
+│   └── test_donate.py
+│
+├── reports/
+│   └── report.html
+│
+└── SNF_Donate_QA_Report.xlsx
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
 ```
 
 ---
 
+<<<<<<< HEAD
 ## Quick Start (Windows)
+=======
+## Architecture: Page Object Model (POM)
+
+```
+test_donate.py
+      ↓
+donate_page.py
+      ↓
+base_page.py
+```
+
+**Key Principles**
+
+* Uses explicit waits (`WebDriverWait`)
+* Test layer contains no direct Selenium code
+* Reusable composite methods
+* Parametrized test data
+* Stable locators (IDs preferred)
+
+---
+
+## Quick Start (Windows Only)
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
 
 ### 1. Prerequisites
 
 * Python 3.9+
 * Google Chrome (latest)
+<<<<<<< HEAD
 * `pip`
 
 ### 2. Unzip and Navigate
+=======
+* pip
+
+---
+
+### 2. Unzip the Project
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
 
 ```bash
 unzip sanctuary_qa.zip -d sanctuary_qa
 cd sanctuary_qa
+<<<<<<< HEAD
 
 ```
 
+=======
+```
+
+---
+
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
 ### 3. Create Virtual Environment
 
 ```bash
 python -m venv venv
 venv\Scripts\activate
+<<<<<<< HEAD
 
 ```
 
+=======
+```
+
+---
+
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
 ### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
+<<<<<<< HEAD
 
 ```
 
@@ -114,11 +193,47 @@ pytest tests/test_donate.py::TestHappyPath -v
 ```
 
 **Run by Keyword (e.g., testing XSS or PAN validation):**
+=======
+```
+
+ChromeDriver is managed automatically via `webdriver-manager`.
+
+---
+
+## Running the Tests
+
+### Run All Tests
+
+```bash
+pytest
+```
+
+---
+
+### Run in Headless Mode
+
+```bash
+pytest --headless
+```
+
+---
+
+### Run Specific Test Class
+
+```bash
+pytest tests/test_donate.py::TestHappyPath -v
+```
+
+---
+
+### Run by Keyword
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
 
 ```bash
 pytest -k "xss" -v
 pytest -k "pan" -v
 pytest -k "boundary" -v
+<<<<<<< HEAD
 
 ```
 
@@ -134,10 +249,13 @@ pytest --base-url="[https://sfdev.4review.info/magazine](https://sfdev.4review.i
 ```bash
 pytest -n 4
 
+=======
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
 ```
 
 ---
 
+<<<<<<< HEAD
 ## HTML Report & Defect Summary
 
 A visual HTML report is generated automatically upon execution at `reports/report.html`.
@@ -149,11 +267,95 @@ start reports/report.html
 ```
 
 ### Pytest Configuration (`pytest.ini`)
+=======
+### Run with Custom Base URL
+
+```bash
+pytest --base-url="https://sfdev.4review.info/magazine"
+```
+
+---
+
+### Run in Parallel (4 workers)
+
+```bash
+pytest -n 4
+```
+
+---
+
+## HTML Report
+
+Report is generated automatically at:
+
+```
+reports/report.html
+```
+
+Open on Windows:
+
+```bash
+start reports/report.html
+```
+
+---
+
+## Test Scope
+
+**In Scope**
+
+* Form UI and validation
+* Field-level validation
+* Boundary value analysis
+* Security checks (XSS, SQLi, CSRF awareness)
+* Donation selection
+* End-to-end flow up to “Proceed To Pay”
+
+**Out of Scope**
+
+* Payment gateway processing
+* Razorpay internals
+* Admin portal
+* Performance testing
+* Post-payment emails
+* Foreign donation flow
+
+---
+
+## Test Categories
+
+| Category       | Count |
+| -------------- | ----- |
+| Smoke          | 5     |
+| Functional     | 15    |
+| BVA            | 8     |
+| Negative       | 10    |
+| Security       | 7     |
+| E2E Happy Path | 8     |
+| UI/Responsive  | 2     |
+
+---
+
+## Defect Summary
+
+| Severity | Count |
+| -------- | ----- |
+| High     | 7     |
+| Medium   | 3     |
+| Low      | 2     |
+
+---
+
+## Pytest Configuration
+
+**pytest.ini**
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
 
 ```ini
 [pytest]
 addopts = --html=reports/report.html --self-contained-html -v --tb=short
 testpaths = tests
+<<<<<<< HEAD
 
 ```
 
@@ -216,3 +418,24 @@ testpaths = tests
 
 ```
 
+=======
+```
+
+---
+
+## Custom CLI Options
+
+| Option       | Default                                                                    |
+| ------------ | -------------------------------------------------------------------------- |
+| `--headless` | False                                                                      |
+| `--base-url` | [https://sfdev.4review.info/magazine](https://sfdev.4review.info/magazine) |
+
+---
+
+## Contribution Guidelines
+
+* Add new locators only in `donate_page.py`
+* Use explicit waits only
+* Include descriptive test docstrings
+* Run `pytest --headless` before submitting changes
+>>>>>>> 4806ba0ccabc300a9b786f38fc11c44841e15fda
